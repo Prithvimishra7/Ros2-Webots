@@ -1,0 +1,164 @@
+#VRML_SIM R2027a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "Project 4: grid map + A* path planning"
+    "The walls here must match OBSTACLES in controllers/astar/planner.py."
+  ]
+  title "A* path planning"
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation -0.029981905344265272 0.9991006776596816 0.02998201547415525 1.5716997268503865
+  position 3.4600519665932997e-06 -3.825998547281084e-17 3.5419708049022587
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 2 2
+  floorTileSize 0.25 0.25
+}
+DEF GOAL_MARKER Pose {
+  translation 0.8 0 0.0005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.1 0.1
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.001
+        radius 0.04
+      }
+    }
+  ]
+}
+DEF START_MARKER Pose {
+  translation -0.8 0 0.0005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.7 0.2
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.001
+        radius 0.04
+      }
+    }
+  ]
+}
+Solid {
+  translation 0 0 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.4 0.25
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.06 0.6 0.1
+      }
+    }
+  ]
+  name "wall1"
+  boundingObject Box {
+    size 0.06 0.6 0.1
+  }
+}
+Solid {
+  translation -0.15 0.3 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.4 0.25
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.3 0.06 0.1
+      }
+    }
+  ]
+  name "wall2"
+  boundingObject Box {
+    size 0.3 0.06 0.1
+  }
+}
+Solid {
+  translation -0.15 -0.3 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.4 0.25
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.3 0.06 0.1
+      }
+    }
+  ]
+  name "wall3"
+  boundingObject Box {
+    size 0.3 0.06 0.1
+  }
+}
+Solid {
+  translation 0.45 -0.55 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.4 0.25
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.06 0.9 0.1
+      }
+    }
+  ]
+  name "wall4"
+  boundingObject Box {
+    size 0.06 0.9 0.1
+  }
+}
+Solid {
+  translation 0.4 0.6 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.4 0.25
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.6 0.06 0.1
+      }
+    }
+  ]
+  name "wall5"
+  boundingObject Box {
+    size 0.6 0.06 0.1
+  }
+}
+E-puck {
+  hidden position_0_0 95.09727914345292
+  hidden position_0_1 89.97850416451878
+  hidden rotation_1 0 -1 0 5.4336857714204605
+  hidden rotation_2 0 1 0 2.013909864004571
+  translation -0.796703 0.00745656 -3.1981e-05
+  rotation 5.70117e-10 -1.30365e-09 -1 0.224142
+  controller "astar"
+  supervisor TRUE
+}
