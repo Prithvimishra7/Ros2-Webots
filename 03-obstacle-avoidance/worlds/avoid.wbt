@@ -1,0 +1,129 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "Project 3: go-to-goal with obstacle avoidance"
+    "The e-puck drives to the red disc while steering around the boxes."
+  ]
+  title "Go-to-goal + obstacle avoidance"
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation 0 1 0 1.5708
+  position 0 0 2.6
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 2 2
+  floorTileSize 0.25 0.25
+  wallHeight 0.08
+}
+DEF GOAL_MARKER Pose {
+  translation 0.7 0.7 0.0005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.1 0.1
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.001
+        radius 0.04
+      }
+    }
+  ]
+}
+Solid {
+  translation -0.35 -0.3 0.05
+  children [
+    Shape {
+      appearance DEF BOX_LOOK PBRAppearance {
+        baseColor 0.55 0.4 0.25
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.12 0.12 0.1
+      }
+    }
+  ]
+  name "box1"
+  boundingObject Box {
+    size 0.12 0.12 0.1
+  }
+}
+Solid {
+  translation 0 0.05 0.05
+  children [
+    Shape {
+      appearance USE BOX_LOOK
+      geometry Box {
+        size 0.15 0.15 0.1
+      }
+    }
+  ]
+  name "box2"
+  boundingObject Box {
+    size 0.15 0.15 0.1
+  }
+}
+Solid {
+  translation 0.35 0.4 0.05
+  children [
+    Shape {
+      appearance USE BOX_LOOK
+      geometry Box {
+        size 0.12 0.12 0.1
+      }
+    }
+  ]
+  name "box3"
+  boundingObject Box {
+    size 0.12 0.12 0.1
+  }
+}
+Solid {
+  translation -0.2 0.45 0.05
+  children [
+    Shape {
+      appearance USE BOX_LOOK
+      geometry Box {
+        size 0.12 0.12 0.1
+      }
+    }
+  ]
+  name "box4"
+  boundingObject Box {
+    size 0.12 0.12 0.1
+  }
+}
+Solid {
+  translation 0.45 -0.2 0.05
+  children [
+    Shape {
+      appearance USE BOX_LOOK
+      geometry Box {
+        size 0.12 0.12 0.1
+      }
+    }
+  ]
+  name "box5"
+  boundingObject Box {
+    size 0.12 0.12 0.1
+  }
+}
+E-puck {
+  translation -0.7 -0.7 0
+  rotation 0 0 1 0
+  controller "avoid"
+  supervisor TRUE
+}
