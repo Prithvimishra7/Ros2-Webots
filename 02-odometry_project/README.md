@@ -49,12 +49,29 @@ Change `LAPS`, `SIDE`, `KV` and `KW` at the top of `controllers/odometry/odometr
 
 ## Results
 
-| Laps | Final error |
-|---|---|
-| 1 | _ cm |
-| 5 | _ cm |
-| 10 | _ cm |
+The robot drove a 30 cm square for 5 laps. At each corner it compared where it
+*thought* it was with where it *really* was:
 
+| After lap | Error |
+|---|---|
+| 1 | 6.1 cm |
+| 2 | 13.2 cm |
+| 3 | 21.0 cm |
+| 4 | 27.3 cm |
+| 5 | 32.1 cm |
+
+At the first corner of lap 5 the robot believed it was at (0.29, 0) while it was
+really back at the start (0, 0), 29 cm away.
+
+**Analysis:** the error grew by almost the same amount every lap (~6–7 cm), the
+sign of **systematic** error. Fitting the 20 corner readings showed the robot was
+turning about **5° short at every corner** and driving about 3.5% short on the
+straights (wheel slip when turning on the spot).
+
+**Calibration:** the fit gave effective wheel values `R = 0.0198 m` and
+`L = 0.0531 m` (instead of 0.0205 and 0.052). Using them in my
+[A* project](../04-astar-path-planning/) reduced the final goal error from
+4.8 cm to 3.7 cm. The remaining error is random (slip), which calibration can't remove.
 ## What I learned
 
 - Differential-drive kinematics: turning wheel speeds into motion, and back
