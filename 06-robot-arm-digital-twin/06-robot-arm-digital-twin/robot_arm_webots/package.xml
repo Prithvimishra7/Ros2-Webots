@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_arm_webots</name>
+  <version>0.2.0</version>
+  <description>Webots simulation of Prithvi's 4-DOF MG90S robot arm, driven by a custom Python Webots plugin</description>
+  <maintainer email="prithvi@example.com">Prithvi Mishra</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>webots_ros2_driver</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

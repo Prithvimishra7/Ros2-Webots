@@ -1,0 +1,142 @@
+#VRML_SIM R2025a utf8
+WorldInfo {
+  info [ "Prithvi's 4-DOF MG90S robot arm (from Autodesk Fusion), driven by ROS 2" ]
+  basicTimeStep 8
+  CFM 1e-09
+  ERP 0.6
+}
+Viewpoint { orientation -0.17 0.12 0.98 2.2 position 0.45 -0.45 0.32 follow "robot_arm" }
+Background { skyColor [ 0.55 0.62 0.72 ] }
+DirectionalLight { direction -0.4 0.5 -1 intensity 2.5 castShadows TRUE }
+DirectionalLight { direction 0.6 -0.3 -0.7 intensity 1.0 }
+Solid { name "floor" translation 0 0 -0.001 children [ Shape {
+  appearance PBRAppearance { baseColor 0.82 0.82 0.85 roughness 0.9 metalness 0 }
+  geometry Plane { size 1.5 1.5 } } ]
+  boundingObject Plane { size 1.5 1.5 } }
+Robot {
+  name "robot_arm"
+  controller "<extern>"
+  supervisor TRUE
+  children [
+    Transform { scale 0.001 0.001 0.001 children [ Shape {
+      appearance PBRAppearance { baseColor 0.1 0.1 0.12 roughness 0.5 metalness 0 }
+      geometry Mesh { url [ "../meshes/base_link.stl" ] } } ] }
+    Transform { scale 0.001 0.001 0.001 children [ Shape {
+      appearance PBRAppearance { baseColor 0.05 0.1 0.45 roughness 0.5 metalness 0 }
+      geometry Mesh { url [ "../meshes/servo_base.stl" ] } } ] }
+    HingeJoint {
+      jointParameters HingeJointParameters { axis 0 0 1 anchor 0 0 0.0375 }
+      device [
+        RotationalMotor { name "base_joint" maxVelocity 6.0 maxTorque 0.18 minPosition -1.5708 maxPosition 1.5708 }
+        PositionSensor { name "base_joint_sensor" }
+      ]
+      endPoint
+      Solid { name "turntable" translation 0 0 0.0375
+        children [
+          Transform { scale 0.001 0.001 0.001 children [ Shape {
+            appearance PBRAppearance { baseColor 0.95 0.45 0.12 roughness 0.5 metalness 0 }
+            geometry Mesh { url [ "../meshes/turntable.stl" ] } } ] }
+          Transform { scale 0.001 0.001 0.001 children [ Shape {
+            appearance PBRAppearance { baseColor 0.05 0.1 0.45 roughness 0.5 metalness 0 }
+            geometry Mesh { url [ "../meshes/servo_shoulder.stl" ] } } ] }
+          HingeJoint {
+            jointParameters HingeJointParameters { axis 0 1 0 anchor 0 0 0.0305 }
+            device [
+              RotationalMotor { name "shoulder_joint" maxVelocity 6.0 maxTorque 0.18 minPosition -1.5708 maxPosition 1.5708 }
+              PositionSensor { name "shoulder_joint_sensor" }
+            ]
+            endPoint
+            Solid { name "upper_arm" translation 0 0 0.0305
+              children [
+                Transform { scale 0.001 0.001 0.001 children [ Shape {
+                  appearance PBRAppearance { baseColor 0.95 0.45 0.12 roughness 0.5 metalness 0 }
+                  geometry Mesh { url [ "../meshes/upper_arm.stl" ] } } ] }
+                Transform { scale 0.001 0.001 0.001 children [ Shape {
+                  appearance PBRAppearance { baseColor 0.05 0.1 0.45 roughness 0.5 metalness 0 }
+                  geometry Mesh { url [ "../meshes/servo_elbow.stl" ] } } ] }
+                HingeJoint {
+                  jointParameters HingeJointParameters { axis 0 1 0 anchor 0.04585 0 0.06555 }
+                  device [
+                    RotationalMotor { name "elbow_joint" maxVelocity 6.0 maxTorque 0.18 minPosition -1.5708 maxPosition 1.5708 }
+                    PositionSensor { name "elbow_joint_sensor" }
+                  ]
+                  endPoint
+                  Solid { name "forearm" translation 0.04585 0 0.06555
+                    children [
+                      Transform { scale 0.001 0.001 0.001 children [ Shape {
+                        appearance PBRAppearance { baseColor 0.2 0.45 0.9 roughness 0.5 metalness 0 }
+                        geometry Mesh { url [ "../meshes/forearm.stl" ] } } ] }
+                      Transform { scale 0.001 0.001 0.001 children [ Shape {
+                        appearance PBRAppearance { baseColor 0.05 0.1 0.45 roughness 0.5 metalness 0 }
+                        geometry Mesh { url [ "../meshes/servo_gripper.stl" ] } } ] }
+                        DEF FIXED_JAW Solid { name "fixed_jaw" translation 0 0 0
+                          children [
+                            Transform { scale 0.001 0.001 0.001 children [ Shape {
+                              appearance PBRAppearance { baseColor 0.95 0.45 0.12 roughness 0.5 metalness 0 }
+                              geometry Mesh { url [ "../meshes/fixed_jaw.stl" ] } } ] }
+                            HingeJoint {
+                              jointParameters HingeJointParameters { axis 0 1 0 anchor 0.08005 0 -5e-05 }
+                              device [
+                                RotationalMotor { name "gripper_joint" maxVelocity 6.0 maxTorque 0.18 minPosition -0.4020 maxPosition 0.3491 }
+                                PositionSensor { name "gripper_joint_sensor" }
+                              ]
+                              endPoint
+                              Solid { name "moving_jaw" translation 0.08005 0 -5e-05
+                                children [
+                                  Transform { scale 0.001 0.001 0.001 children [ Shape {
+                                    appearance PBRAppearance { baseColor 0.2 0.45 0.9 roughness 0.5 metalness 0 }
+                                    geometry Mesh { url [ "../meshes/moving_jaw.stl" ] } } ] }
+                                ]
+                                boundingObject Pose { translation 0.03339 0.03600 -0.01193 rotation 0 1 0 0.17453 children [ Box { size 0.014 0.012 0.0024 } ] }
+                                physics Physics { density -1 mass 0.00596 centerOfMass [ 0.00971287 0.0359496 -0.00692968 ]
+                                  inertiaMatrix [ 7.6657e-07 2.6298e-06 2.0065e-06, 2.4729e-08 1.0162e-06 -1.6437e-08 ] }
+                              }
+                            }
+                          ]
+                          boundingObject Pose { translation 0.115 0.036 0.0022 children [ Box { size 0.014 0.012 0.002 } ] }
+                          physics Physics { density -1 mass 0.00401 centerOfMass [ 0.108193 0.0321403 0.00417572 ]
+                            inertiaMatrix [ 2.5708e-07 6.4552e-07 7.1565e-07, -1.5702e-07 -8.9593e-08 -6.4831e-08 ] }
+                        }
+                    ]
+                    physics Physics { density -1 mass 0.01894 centerOfMass [ 0.0672562 0.0170978 -4.05875e-05 ]
+                      inertiaMatrix [ 1.0313e-06 9.9268e-06 1.0108e-05, -8.9573e-08 3.1838e-09 1.0117e-10 ] }
+                  }
+                }
+              ]
+              physics Physics { density -1 mass 0.01915 centerOfMass [ 0.0368843 0.000945989 0.0527248 ]
+                inertiaMatrix [ 7.6029e-06 1.0628e-05 4.2570e-06, -1.0609e-07 -4.5804e-06 -1.5187e-07 ] }
+            }
+          }
+        ]
+        physics Physics { density -1 mass 0.02950 centerOfMass [ 2.64872e-16 -0.00766406 0.0172902 ]
+          inertiaMatrix [ 1.0965e-05 8.2387e-06 8.4486e-06, -5.3095e-20 1.1725e-19 1.6562e-06 ] }
+      }
+    }
+  ]
+}
+
+# ---- pick-and-place props ----
+Solid { name "pedestal" translation 0.08056 0.13147 0.070195 rotation 0 0 1 0.7854
+  children [ Shape { appearance PBRAppearance { baseColor 0.3 0.3 0.33 roughness 0.6 metalness 0 }
+    geometry Box { size 0.034 0.010 0.14039 } } ]
+  boundingObject Box { size 0.034 0.010 0.14039 } }
+DEF CUBE Solid { name "cube" translation 0.07349 0.12440 0.14339 rotation 0 0 1 0.7854
+  children [ Shape { appearance PBRAppearance { baseColor 0.1 0.75 0.3 roughness 0.4 metalness 0 }
+    geometry Box { size 0.054 0.010 0.006 } } ]
+  boundingObject Box { size 0.054 0.010 0.006 }
+  physics Physics { density -1 mass 0.005 } }
+Solid { name "bin" translation 0.122 -0.071 0
+  children [
+    Pose { translation 0 0 0.002 children [ Shape { appearance DEF BIN PBRAppearance { baseColor 0.9 0.75 0.1 roughness 0.6 metalness 0 } geometry Box { size 0.10 0.10 0.004 } } ] }
+    Pose { translation 0.048 0 0.02 children [ Shape { appearance USE BIN geometry Box { size 0.004 0.10 0.04 } } ] }
+    Pose { translation -0.048 0 0.02 children [ Shape { appearance USE BIN geometry Box { size 0.004 0.10 0.04 } } ] }
+    Pose { translation 0 0.048 0.02 children [ Shape { appearance USE BIN geometry Box { size 0.10 0.004 0.04 } } ] }
+    Pose { translation 0 -0.048 0.02 children [ Shape { appearance USE BIN geometry Box { size 0.10 0.004 0.04 } } ] }
+  ]
+  boundingObject Group { children [
+    Pose { translation 0 0 0.002 children [ Box { size 0.10 0.10 0.004 } ] }
+    Pose { translation 0.048 0 0.02 children [ Box { size 0.004 0.10 0.04 } ] }
+    Pose { translation -0.048 0 0.02 children [ Box { size 0.004 0.10 0.04 } ] }
+    Pose { translation 0 0.048 0.02 children [ Box { size 0.10 0.004 0.04 } ] }
+    Pose { translation 0 -0.048 0.02 children [ Box { size 0.10 0.004 0.04 } ] }
+  ] } }

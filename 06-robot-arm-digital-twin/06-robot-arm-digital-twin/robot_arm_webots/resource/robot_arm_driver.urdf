@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot name="robot_arm">
+  <webots>
+    <plugin type="robot_arm_webots.arm_driver.ArmDriver"/>
+  </webots>
+</robot>

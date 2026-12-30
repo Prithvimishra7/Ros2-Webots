@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<robot name="robot_arm">
+  <material name="black"><color rgba="0.1 0.1 0.12 1"/></material>
+  <material name="orange"><color rgba="0.95 0.45 0.12 1"/></material>
+  <material name="blue"><color rgba="0.2 0.45 0.9 1"/></material>
+  <material name="servo"><color rgba="0.05 0.1 0.45 1"/></material>
+  <link name="base_link">
+    <inertial><origin xyz="-0.000188847 1.05668e-18 0.0134514" rpy="0 0 0"/><mass value="0.07645"/>
+      <inertia ixx="3.6014e-05" ixy="6.8229e-21" ixz="7.8500e-07" iyy="3.5669e-05" iyz="-2.8131e-22" izz="5.9860e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/servo_base.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/servo_base.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="turntable">
+    <inertial><origin xyz="2.64872e-16 -0.00766406 0.0172902" rpy="0 0 0"/><mass value="0.02950"/>
+      <inertia ixx="1.0965e-05" ixy="-5.3095e-20" ixz="1.1725e-19" iyy="8.2387e-06" iyz="1.6562e-06" izz="8.4486e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/turntable.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/turntable.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/servo_shoulder.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/servo_shoulder.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="upper_arm">
+    <inertial><origin xyz="0.0368843 0.000945989 0.0527248" rpy="0 0 0"/><mass value="0.01915"/>
+      <inertia ixx="7.6029e-06" ixy="-1.0609e-07" ixz="-4.5804e-06" iyy="1.0628e-05" iyz="-1.5187e-07" izz="4.2570e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/upper_arm.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/upper_arm.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/servo_elbow.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/servo_elbow.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="forearm">
+    <inertial><origin xyz="0.0672562 0.0170978 -4.05875e-05" rpy="0 0 0"/><mass value="0.01894"/>
+      <inertia ixx="1.0313e-06" ixy="-8.9573e-08" ixz="3.1838e-09" iyy="9.9268e-06" iyz="1.0117e-10" izz="1.0108e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/forearm.stl" scale="0.001 0.001 0.001"/></geometry><material name="blue"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/forearm.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/servo_gripper.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/servo_gripper.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="fixed_jaw">
+    <inertial><origin xyz="0.108193 0.0321403 0.00417572" rpy="0 0 0"/><mass value="0.00401"/>
+      <inertia ixx="2.5708e-07" ixy="-1.5702e-07" ixz="-8.9593e-08" iyy="6.4552e-07" iyz="-6.4831e-08" izz="7.1565e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/fixed_jaw.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/fixed_jaw.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="moving_jaw">
+    <inertial><origin xyz="0.00971287 0.0359496 -0.00692968" rpy="0 0 0"/><mass value="0.00596"/>
+      <inertia ixx="7.6657e-07" ixy="2.4729e-08" ixz="1.0162e-06" iyy="2.6298e-06" iyz="-1.6437e-08" izz="2.0065e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/moving_jaw.stl" scale="0.001 0.001 0.001"/></geometry><material name="blue"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://robot_arm_description/meshes/moving_jaw.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <joint name="base_joint" type="revolute">
+    <origin xyz="0 0 0.0375" rpy="0 0 0"/><parent link="base_link"/><child link="turntable"/>
+    <axis xyz="0 0 1"/><limit lower="-1.5708" upper="1.5708" effort="0.18" velocity="6.0"/>
+  </joint>
+  <joint name="shoulder_joint" type="revolute">
+    <origin xyz="0 0 0.0305" rpy="0 0 0"/><parent link="turntable"/><child link="upper_arm"/>
+    <axis xyz="0 1 0"/><limit lower="-1.5708" upper="1.5708" effort="0.18" velocity="6.0"/>
+  </joint>
+  <joint name="elbow_joint" type="revolute">
+    <origin xyz="0.04585 0 0.06555" rpy="0 0 0"/><parent link="upper_arm"/><child link="forearm"/>
+    <axis xyz="0 1 0"/><limit lower="-1.5708" upper="1.5708" effort="0.18" velocity="6.0"/>
+  </joint>
+  <joint name="fixed_jaw_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/><parent link="forearm"/><child link="fixed_jaw"/>
+  </joint>
+  <joint name="gripper_joint" type="revolute">
+    <origin xyz="0.08005 0 -5e-05" rpy="0 0 0"/><parent link="fixed_jaw"/><child link="moving_jaw"/>
+    <axis xyz="0 1 0"/><limit lower="-0.4014" upper="0.3491" effort="0.18" velocity="6.0"/>
+  </joint>
+</robot>
